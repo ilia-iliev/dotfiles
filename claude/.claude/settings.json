@@ -3,10 +3,10 @@
     "EDITOR": "markatui"
   },
   "permissions": {
-    "defaultMode": "auto",
     "deny": [
       "AskUserQuestion"
-    ]
+    ],
+    "defaultMode": "auto"
   },
   "model": "opus",
   "hooks": {

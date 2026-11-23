@@ -64,6 +64,9 @@ bindsym $mod+l exec --no-startup-id ~/.local/bin/lock-screen
 # Capture the focused window, save it, and copy it to the clipboard.
 bindsym Print exec --no-startup-id sh -c 'g=$(swaymsg -t get_tree | jq -r '"'"'.. | objects | select(.focused? == true) | .rect | "\(.x),\(.y) \(.width)x\(.height)"'"'"'); grim -g "$g" - | tee "$HOME/Pictures/Screenshots/$(date +%F-%H%M%S).png" | wl-copy --type image/png'
 
+# Save the focused monitor to Pictures/Screenshots.
+bindsym Ctrl+Print exec --no-startup-id sh -c 'mkdir -p "$HOME/Pictures/Screenshots" && output=$(swaymsg -t get_outputs | jq -er '"'"'.[] | select(.focused) | .name'"'"') && grim -o "$output" "$HOME/Pictures/Screenshots/$(date +%F-%H%M%S-%N).png"'
+
 # change focus
 bindsym $mod+Page_Up focus left
 bindsym $mod+End focus down
